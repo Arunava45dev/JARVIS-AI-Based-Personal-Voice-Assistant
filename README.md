@@ -4,7 +4,7 @@
 
 ### Voice-Controlled Laptop Assistant
 
-**Bolo. Jarvis sunega. Laptop karega.** 🎙️⚡
+**Speak. Jarvis listens. Your laptop obeys.** 🎙️⚡
 
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
@@ -23,12 +23,12 @@
 
 ## ✨ Overview
 
-**Jarvis** ek voice-controlled assistant hai jo aapke **laptop par locally** chalta hai.
+**Jarvis** is a voice-controlled assistant that runs **locally on your laptop**.
 
-- 🎤 **Frontend** browser ke mic se aapki awaaz sunta hai
-- 🧠 **Normal questions** ka jawab AI deta hai (ChatGPT-style)
-- 💻 **Laptop commands** (apps kholna, screenshot, system status, etc.) local backend khud execute karta hai
-- 🔒 **Safe by design** — sensitive actions se pehle hamesha confirmation
+- 🎤 The **frontend** listens to your voice through the browser microphone
+- 🧠 **General questions** are answered by AI, ChatGPT-style
+- 💻 **Laptop commands** (open apps, take screenshots, check system status, and more) are executed by the local backend
+- 🔒 **Safe by design**: sensitive actions always ask for confirmation first
 
 ---
 
@@ -38,7 +38,7 @@
 flowchart LR
     A[🎙️ Browser Mic<br/>React + Vite] -->|API Key + Text| B[⚙️ FastAPI Backend<br/>127.0.0.1:8000]
     B -->|Laptop command?| C[💻 Local Actions<br/>Apps, Files, Screenshot]
-    B -->|Normal question?| D[🧠 OpenAI API]
+    B -->|General question?| D[🧠 OpenAI API]
     B -.->|Optional| E[(🍃 MongoDB Atlas<br/>History, Contacts, Links)]
 ```
 
@@ -48,16 +48,16 @@ flowchart LR
 
 | | Feature | Details |
 |---|---|---|
-| 🗣️ | **Voice Control** | Browser mic se commands sunta hai |
-| 🤖 | **AI Chat** | Follow-up conversation ke saath, ChatGPT/Claude jaisa |
-| 🖥️ | **Installed Apps** | Start Menu shortcuts auto-discover — `open Spotify` |
-| 📂 | **File Opener** | `open file report.pdf` ya full path de do |
-| ⌨️ | **Typing** | Active window me text type karta hai |
-| 👨‍💻 | **Code Generation** | Code banao → preview → confirm → save → VS Code me open |
-| 🔍 | **Web Search** | `Search for ...` Google results browser me kholta hai |
-| 💬 | **WhatsApp** | Saved contact ka chat confirmation ke baad khulta hai |
-| 🗄️ | **History & Contacts** | MongoDB Atlas me save (optional) |
-| 🛡️ | **Confirmation Layer** | Sensitive actions par browser confirmation |
+| 🗣️ | **Voice Control** | Listens to commands via the browser microphone |
+| 🤖 | **AI Chat** | Natural follow-up conversations, like ChatGPT or Claude |
+| 🖥️ | **Installed Apps** | Start Menu shortcuts are auto-discovered: `open Spotify` |
+| 📂 | **File Opener** | `open file report.pdf` or give a full path |
+| ⌨️ | **Typing** | Types text into the active window |
+| 👨‍💻 | **Code Generation** | Generate code → preview → confirm → save → opens in VS Code |
+| 🔍 | **Web Search** | `Search for ...` opens Google results in your browser |
+| 💬 | **WhatsApp** | Opens a saved contact's chat after confirmation |
+| 🗄️ | **History & Contacts** | Stored in MongoDB Atlas (optional) |
+| 🛡️ | **Confirmation Layer** | Browser confirmation for every sensitive action |
 
 ---
 
@@ -82,12 +82,12 @@ jarvis/
 
 ### 1️⃣ MongoDB Atlas *(optional)*
 
-1. [atlas.mongodb.com](https://atlas.mongodb.com) par free cluster banao
-2. **Database Access** → user + password banao
-3. **Network Access** → apna IP add karo
-4. **Connect → Drivers** → connection string copy karo
+1. Create a free cluster at [atlas.mongodb.com](https://atlas.mongodb.com)
+2. **Database Access** → create a user and password
+3. **Network Access** → add your IP address
+4. **Connect → Drivers** → copy the connection string
 
-> 💡 `MONGO_URI` optional hai. Iske bina history, saved contacts aur custom links save nahi honge, lekin AI chat aur built-in laptop controls chalenge.
+> 💡 `MONGO_URI` is optional. Without it, history, saved contacts, and custom links won't be saved, but AI chat and the built-in laptop controls will still work.
 
 ### 2️⃣ Backend
 
@@ -99,7 +99,7 @@ pip install -r requirements.txt
 copy .env.example .env         # Mac/Linux: cp .env.example .env
 ```
 
-`backend/.env` me ye bharo:
+Fill in `backend/.env`:
 
 ```env
 JARVIS_API_KEY=your_jarvis_key_here
@@ -108,9 +108,9 @@ OPENAI_MODEL=gpt-4.1-mini
 MONGO_URI=your_mongodb_connection_string   # optional
 ```
 
-> ⚠️ **AI key kabhi frontend me mat daalna.** Wo sirf backend ke local `.env` me rahegi.
+> ⚠️ **Never put the AI key in the frontend.** It must stay only in the backend's local `.env`.
 
-Server start karo:
+Start the server:
 
 ```bash
 uvicorn main:app --host 127.0.0.1 --port 8000 --reload
@@ -122,68 +122,68 @@ uvicorn main:app --host 127.0.0.1 --port 8000 --reload
 
 ```bash
 cd frontend
-copy .env.example .env         # VITE_API_KEY = backend wali same key
+copy .env.example .env         # set VITE_API_KEY to the same key as the backend
 npm install
 npm run dev
 ```
 
-🌐 **Chrome ya Edge** me <http://localhost:5173> kholo aur **mic permission allow** karo.
+🌐 Open <http://localhost:5173> in **Chrome or Edge** and **allow microphone access**.
 
 ---
 
-## 🎮 Commands Cheat Sheet
+## 🎮 Command Cheat Sheet
 
-| 🗣️ Bolo / Type karo | ⚡ Kya hoga |
+| 🗣️ Say / Type | ⚡ What happens |
 |---|---|
-| `open Chrome` | Chrome launch hoga |
-| `open Spotify` / `open Adobe Acrobat` | Start Menu se app khulega |
-| `list installed apps` | Available shortcuts ki list |
-| `take screenshot` | Screenshot capture |
-| `system status` | System ki info |
-| `open file report.pdf` | Personal folders me file dhoondh kar kholega |
-| `open file D:\jarvis\notes.txt` | Full path se file khulegi |
-| `type karo Hello world` | Active window me text type hoga |
-| `Write code for a Python calculator to D:\jarvis\calculator.py` | Code → preview → confirm → save |
-| `Search for python tutorials` | Google results browser me |
-| `WhatsApp call <saved contact>` | Confirmation ke baad WhatsApp chat khulega |
-| `run command <PowerShell script>` | Confirmation ke baad execute (30s timeout) |
-| `cancel shutdown` | 60 sec shutdown delay cancel |
+| `open Chrome` | Launches Chrome |
+| `open Spotify` / `open Adobe Acrobat` | Launches the app from Start Menu shortcuts |
+| `list installed apps` | Lists all discovered app shortcuts |
+| `take screenshot` | Captures a screenshot |
+| `system status` | Shows system information |
+| `open file report.pdf` | Searches common personal folders and opens the file |
+| `open file D:\jarvis\notes.txt` | Opens a file by its full path |
+| `type Hello world` | Types the text into the active window |
+| `Write code for a Python calculator to D:\jarvis\calculator.py` | Generates code → preview → confirm → save |
+| `Search for python tutorials` | Opens Google results in the browser |
+| `WhatsApp call <saved contact>` | Opens the WhatsApp chat after confirmation |
+| `run command <PowerShell script>` | Runs after confirmation (30s timeout) |
+| `cancel shutdown` | Cancels the 60-second shutdown delay |
 
-> 📝 Jis app me type karwana hai, pehle us window ko **active** rakho.
+> 📝 For typing, make sure the window you want to type into is **active** first.
 
 ---
 
 ## 🛡️ Safety & Security
 
-- 🔐 Server sirf **`127.0.0.1`** par chalta hai — internet se access nahi
-- 🔑 **Har request** par API key lagti hai
-- 🧱 AI key sirf backend ke local `.env` me rehti hai
-- ✅ **Confirmation required**: PowerShell run, code file save, WhatsApp chat launch aur baaki sensitive actions
-- ⏱️ PowerShell commands **30 seconds** par timeout hote hain, output limited hai
-- 📁 Existing file replace hone se pehle bhi confirmation aati hai
-- ⏳ Shutdown me **60 sec delay** hai (`cancel shutdown` se ruk jata hai)
-- 📌 Custom apps sirf wahi add hote hain jinka file path actually exist karta ho
-- 🚫 Jarvis local actions ko **specific commands** tak limit rakhta hai, taaki unreviewed voice transcription se arbitrary command execute na ho
+- 🔐 The server runs only on **`127.0.0.1`**, so it is not accessible from the internet
+- 🔑 An **API key is required on every request**
+- 🧱 The AI key lives only in the backend's local `.env`
+- ✅ **Confirmation required** for PowerShell execution, saving code files, launching WhatsApp chats, and other sensitive actions
+- ⏱️ PowerShell commands **time out after 30 seconds** and their output is limited
+- 📁 Replacing an existing file also asks for confirmation
+- ⏳ Shutdown has a **60-second delay** (say `cancel shutdown` to stop it)
+- 📌 Custom apps are added only if their file path actually exists
+- 🚫 Jarvis restricts local actions to specific commands, so unreviewed voice transcription or background input can never trigger arbitrary command execution
 
 ---
 
 ## ⚠️ Limitations
 
-- 🌐 General-purpose internet browsing, account login ya arbitrary website automation **nahi** hai
-- 📞 WhatsApp call manually app me start karni hogi. Normal phone calls ke liye telephony provider chahiye
-- 🔔 WhatsApp/Windows notifications read ya forward nahi hote. Iske liye alag Windows notification-listener app (`userNotificationListener` capability + explicit permission) chahiye. Ye bridge abhi included nahi hai
-- ✉️ Replies manual hi hain WhatsApp Desktop me
+- 🌐 No general-purpose internet browsing, account login, or arbitrary website automation
+- 📞 WhatsApp calls must be started manually inside the app. Regular phone calls need a telephony provider and account setup
+- 🔔 Windows/WhatsApp Desktop notifications can't be read or forwarded. That would require a separate Windows packaged notification-listener app with the `userNotificationListener` capability and your explicit permission. This bridge isn't included yet
+- ✉️ Replies in WhatsApp Desktop remain manual
 
 ---
 
-## ➕ Naya Command Add Karna
+## ➕ Adding a New Command
 
-`backend/commands.py` me `_route()` ke andar ek aur `if re.search(...)` block add karo:
+Add another `if re.search(...)` block inside `_route()` in `backend/commands.py`:
 
 ```python
 if re.search(r"open notepad", text, re.IGNORECASE):
-    # apna action yahan likho
-    return {"reply": "Notepad khol raha hu"}
+    # your action here
+    return {"reply": "Opening Notepad"}
 ```
 
 ---
@@ -192,7 +192,7 @@ if re.search(r"open notepad", text, re.IGNORECASE):
 
 | Layer | Technology |
 |---|---|
-| 🎨 Frontend | React + Vite, Web Speech (browser mic) |
+| 🎨 Frontend | React + Vite, browser speech recognition |
 | ⚙️ Backend | Python, FastAPI, Uvicorn |
 | 🧠 AI | OpenAI API |
 | 🗄️ Database | MongoDB Atlas *(optional)* |
@@ -202,17 +202,17 @@ if re.search(r"open notepad", text, re.IGNORECASE):
 
 ## 🤝 Contributing
 
-1. Repo ko **Fork** karo
-2. Branch banao: `git checkout -b feature/amazing-command`
-3. Commit karo: `git commit -m "Add amazing command"`
-4. Push karo: `git push origin feature/amazing-command`
-5. **Pull Request** open karo 🎉
+1. **Fork** the repository
+2. Create a branch: `git checkout -b feature/amazing-command`
+3. Commit your changes: `git commit -m "Add amazing command"`
+4. Push the branch: `git push origin feature/amazing-command`
+5. Open a **Pull Request** 🎉
 
 ---
 
 ## 📜 License
 
-Ye project [MIT License](LICENSE) ke under hai.
+This project is licensed under the [MIT License](LICENSE).
 
 ---
 
@@ -220,6 +220,6 @@ Ye project [MIT License](LICENSE) ke under hai.
 
 **Made with ❤️ and ☕ by [Arunava Chatterjee](https://github.com/your-username)**
 
-⭐ Agar pasand aaya to repo ko **star** zaroor karo!
+⭐ If you like this project, give the repo a **star**!
 
 </div>
